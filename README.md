@@ -89,18 +89,46 @@ Visitor → Free Assessment → Qualified Lead → Counselling → Application �
 
 ## Design system
 
-Defined once in `src/app/globals.css`:
+Defined once in `src/app/globals.css`.
 
-- **Accent** — deep teal, OKLCH hue 195. One accent, used only for primary actions.
-- **Neutrals** — warm ramp, hue 75. Paper-toned rather than the default cool gray.
-- **Type** — Instrument Serif (display) + Inter (body/UI).
-- **Radius** — 6px (`--radius: 0.375rem`).
-- **Elevation** — border-led, with two-layer hue-tinted shadows for floating elements.
-- **Dark mode** — fully tokenised; not an inversion (accent chroma reduced, elevation
-  goes lighter rather than shadowed). No theme toggle is exposed yet.
+The name is the design. A meridian is a line of longitude, and the business
+moves students along one — Lahore at 74.3°E to Zhangjiakou at 114.9°E. So the
+page is built on a graticule:
 
-Change the accent by editing `--primary` / `--ring` in `globals.css`. Everything
-inherits.
+- **The rail** — a hairline runs the full height of every page in the left
+  margin, ticked where each section begins. It is drawn by `.rail-track` /
+  `.rail-line` / `.rail-tick`; the vertical padding lives on `.rail-track` so
+  consecutive sections' rails meet edge to edge and read as one line. Below
+  `lg` the gutter would eat the measure, so the whole apparatus collapses and
+  the eyebrow returns above the title.
+- **The meridian scale** — the hero states the real 40.5° span
+  (`src/components/site/meridian-scale.tsx`), drawn as a chart scale with a
+  hollow origin and a filled destination. The rail terminates in the same
+  filled mark at the foot of the closing CTA band: the line arrives.
+
+Tokens:
+
+- **Accent** — lapis, OKLCH hue 265. One accent, primary actions only.
+- **Amber is reserved.** It belongs to the unverified-fact marker and is never
+  used as a brand colour — if the palette ever drifts warm, that signal breaks.
+- **Neutrals** — warm limestone ramp, hue 92. `--muted-foreground` sits at
+  4.7:1 on paper rather than the usual too-light grey.
+- **Graticule** — `--rail` / `--rail-strong`, lighter than `--border`: these
+  are drawn lines on a chart, not edges between surfaces.
+- **Type** — Archivo (display, set on its *width* axis at `font-stretch: 118%`
+  rather than by weight) + IBM Plex Sans (body) + IBM Plex Mono (coordinates,
+  degrees, stage numbers, eyebrows — everything measured).
+- **Radius** — 4px (`--radius: 0.25rem`).
+- **Elevation** — border-led. Shadows are shallow and hue-tinted; nothing
+  should look like it floats.
+- **Motion** — one orchestrated page-load sequence in the hero (`.rise`,
+  `.meridian-draw`), not scattered effects. Every animation ends on the resting
+  state, so `prefers-reduced-motion` collapsing the duration leaves the page
+  correct rather than blank.
+- **Dark mode** — fully tokenised; not an inversion. No theme toggle is
+  exposed yet.
+
+Change the accent by editing `--primary` / `--ring`. Everything inherits.
 
 ## Structure
 

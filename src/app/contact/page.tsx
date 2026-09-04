@@ -121,7 +121,7 @@ export default function ContactPage() {
             </p>
             <Button render={<Link href="/free-assessment" />} variant="cta" size="cta" className="mt-6 w-full">
             Free MBBS Assessment
-                <ArrowRight aria-hidden />
+                <ArrowRight data-arrow="right" aria-hidden />
           </Button>
           </aside>
         </div>

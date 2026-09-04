@@ -1,22 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-sans",
+/**
+ * Display — Archivo, carried on its width axis rather than its weight.
+ * Set expanded (`font-stretch: 112%`) at heading sizes it reads as map-plate
+ * lettering: the register of a chart legend, not a magazine masthead.
+ */
+const archivo = Archivo({
+  variable: "--font-display",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-/** Display face — carries the editorial authority the body font can't. */
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
+/** Body/UI — institutional rather than neutral. */
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+/** Coordinates, degrees, phone numbers, eyebrows — everything measured. */
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -42,9 +56,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${plexSans.variable} ${archivo.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      {/* Browser extensions (password managers, colour pickers, Grammarly and
+          friends) stamp their own attributes onto <body> after the server HTML
+          lands but before React hydrates, which React reports as a mismatch.
+          suppressHydrationWarning is one level deep — it covers this element's
+          own attributes only, so real mismatches inside the app still surface. */}
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"

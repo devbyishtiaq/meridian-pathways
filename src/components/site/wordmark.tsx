@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Text wordmark with a small meridian-line mark. Deliberately typographic
- * rather than an icon-in-a-rounded-square, which is the generated-logo tell.
+ * Text wordmark with a small meridian mark — a globe ruled with one line of
+ * longitude, which is what the name means. Deliberately typographic rather
+ * than an icon-in-a-rounded-square, which is the generated-logo tell.
  */
 export function Wordmark({
   className,
@@ -26,15 +27,13 @@ export function Wordmark({
         <path d="M10 1.75v16.5" stroke="currentColor" strokeWidth="1.4" />
         <ellipse cx="10" cy="10" rx="4" ry="8.25" stroke="currentColor" strokeWidth="1.4" />
       </svg>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-[19px] leading-none tracking-[-0.01em]",
-            onInk ? "text-[var(--ink-foreground)]" : "text-foreground",
-          )}
-        >
-          Meridian Pathways
-        </span>
+      <span
+        className={cn(
+          "font-display text-[17px] leading-none [font-stretch:108%] font-semibold tracking-[-0.005em]",
+          onInk ? "text-[var(--ink-foreground)]" : "text-foreground",
+        )}
+      >
+        Meridian Pathways
       </span>
     </span>
   );

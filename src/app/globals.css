@@ -8,7 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -26,6 +27,8 @@
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
+  --color-rail: var(--rail);
+  --color-rail-strong: var(--rail-strong);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -39,134 +42,156 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-@theme inline {
-  --font-display: var(--font-display);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
   --shadow-raise: var(--shadow-raise);
   --shadow-float: var(--shadow-float);
 }
 
 /* ============================================================
    MERIDIAN PATHWAYS — design foundation
-   Hue 195 (deep teal) accent · hue 75 (warm) neutral ramp
-   Radius 6px · border-led elevation
+
+   The name is the design. A meridian is a line of longitude, and
+   this business moves students along one: Lahore 74.3°E to
+   Zhangjiakou 114.9°E. So the page is built on a graticule — a
+   continuous hairline rail down the left margin, ticked where
+   each section begins, the way degrees are ticked on a chart.
+
+   Palette: atlas. Limestone paper, indigo-black ink, one
+   saturated lapis for actions. Amber is reserved — it belongs
+   to the unverified-fact marker and must never read as brand.
+
+   Type: Archivo (expanded, display) — map-plate lettering.
+         IBM Plex Sans (body) · IBM Plex Mono (coordinates, data).
    ============================================================ */
 
 :root {
-  /* Warm neutral ramp — paper-toned, not the default cool gray */
-  --background: oklch(0.994 0.003 75);
-  --foreground: oklch(0.215 0.011 75);
+  /* Limestone ramp — warm, but greyer and more mineral than cream */
+  --background: oklch(0.979 0.005 92);
+  --foreground: oklch(0.198 0.030 268);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.215 0.011 75);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.215 0.011 75);
+  --card: oklch(0.996 0.002 92);
+  --card-foreground: oklch(0.198 0.030 268);
+  --popover: oklch(0.996 0.002 92);
+  --popover-foreground: oklch(0.198 0.030 268);
 
-  --muted: oklch(0.966 0.005 75);
-  --muted-foreground: oklch(0.535 0.012 75);
+  --muted: oklch(0.951 0.007 92);
+  /* 4.7:1 on paper. Muted text that fails contrast is the most common
+     failure in this kind of layout, so this ramp stops short of grey. */
+  --muted-foreground: oklch(0.472 0.022 268);
 
-  --border: oklch(0.902 0.007 75);
-  --input: oklch(0.888 0.008 75);
+  --border: oklch(0.885 0.009 92);
+  --input: oklch(0.858 0.011 92);
 
-  /* Deep teal — the single accent. Marks the primary action only. */
-  --primary: oklch(0.475 0.083 195);
-  --primary-foreground: oklch(0.985 0.006 195);
-  --ring: oklch(0.475 0.083 195);
+  /* Graticule — the rail and its ticks. Lighter than a border: this is
+     a drawn line on a chart, not an edge between surfaces. */
+  --rail: oklch(0.878 0.014 265);
+  --rail-strong: oklch(0.640 0.052 265);
 
-  /* Ink — dark teal-black, used for full-bleed dark sections */
-  --ink: oklch(0.235 0.026 205);
-  --ink-foreground: oklch(0.955 0.006 195);
-  --ink-muted: oklch(0.735 0.016 195);
-  --ink-border: oklch(0.335 0.022 205);
+  /* Lapis — atlas ink. The single accent, on primary actions only. */
+  --primary: oklch(0.438 0.168 265);
+  --primary-foreground: oklch(0.985 0.010 265);
+  --ring: oklch(0.438 0.168 265);
 
-  --secondary: oklch(0.966 0.005 75);
-  --secondary-foreground: oklch(0.275 0.011 75);
-  --accent: oklch(0.955 0.014 195);
-  --accent-foreground: oklch(0.375 0.062 195);
+  /* Ink — the full-bleed dark ground */
+  --ink: oklch(0.196 0.032 268);
+  --ink-foreground: oklch(0.958 0.008 265);
+  --ink-muted: oklch(0.735 0.024 265);
+  --ink-border: oklch(0.312 0.030 268);
+  --ink-rail: oklch(0.330 0.032 268);
+
+  --secondary: oklch(0.951 0.007 92);
+  --secondary-foreground: oklch(0.262 0.028 268);
+  --accent: oklch(0.948 0.020 265);
+  --accent-foreground: oklch(0.372 0.130 265);
 
   --destructive: oklch(0.545 0.185 27);
   --destructive-foreground: oklch(0.985 0.008 27);
-  --success: oklch(0.515 0.095 155);
+  --success: oklch(0.498 0.098 158);
 
-  --chart-1: oklch(0.475 0.083 195);
-  --chart-2: oklch(0.605 0.068 195);
-  --chart-3: oklch(0.715 0.052 195);
-  --chart-4: oklch(0.535 0.012 75);
-  --chart-5: oklch(0.755 0.010 75);
+  --chart-1: oklch(0.438 0.168 265);
+  --chart-2: oklch(0.578 0.118 265);
+  --chart-3: oklch(0.712 0.072 265);
+  --chart-4: oklch(0.472 0.022 268);
+  --chart-5: oklch(0.752 0.014 92);
 
-  /* 6px — deliberately off the shadcn 0.625rem default */
-  --radius: 0.375rem;
+  /* 4px. Crisp enough to read as drawn rather than rounded — but not
+     zero, which turns every input into a box. */
+  --radius: 0.25rem;
 
-  /* Two-layer elevation, tinted with the neutral hue — never pure black */
-  --shadow-raise: 0 1px 2px oklch(0.215 0.011 75 / 0.05),
-                  0 4px 12px -3px oklch(0.215 0.011 75 / 0.05);
-  --shadow-float: 0 1px 2px oklch(0.215 0.011 75 / 0.04),
-                  0 12px 36px -8px oklch(0.215 0.011 75 / 0.10);
+  /* Elevation is border-led. Shadows are tinted with the ink hue and
+     kept shallow; nothing on this page should look like it floats. */
+  --shadow-raise: 0 1px 1px oklch(0.198 0.030 268 / 0.04),
+                  0 3px 8px -3px oklch(0.198 0.030 268 / 0.06);
+  --shadow-float: 0 1px 2px oklch(0.198 0.030 268 / 0.04),
+                  0 14px 40px -12px oklch(0.198 0.030 268 / 0.14);
 
-  --sidebar: oklch(0.985 0.004 75);
-  --sidebar-foreground: oklch(0.215 0.011 75);
-  --sidebar-primary: oklch(0.475 0.083 195);
-  --sidebar-primary-foreground: oklch(0.985 0.006 195);
-  --sidebar-accent: oklch(0.955 0.014 195);
-  --sidebar-accent-foreground: oklch(0.375 0.062 195);
-  --sidebar-border: oklch(0.902 0.007 75);
-  --sidebar-ring: oklch(0.475 0.083 195);
+  --sidebar: oklch(0.979 0.005 92);
+  --sidebar-foreground: oklch(0.198 0.030 268);
+  --sidebar-primary: oklch(0.438 0.168 265);
+  --sidebar-primary-foreground: oklch(0.985 0.010 265);
+  --sidebar-accent: oklch(0.948 0.020 265);
+  --sidebar-accent-foreground: oklch(0.372 0.130 265);
+  --sidebar-border: oklch(0.885 0.009 92);
+  --sidebar-ring: oklch(0.438 0.168 265);
 }
 
 .dark {
-  /* Not an inversion: background lifts off black, fg stops short of white,
-     accent chroma drops, elevation goes lighter rather than shadowed. */
-  --background: oklch(0.175 0.010 205);
-  --foreground: oklch(0.945 0.006 195);
+  /* Not an inversion: the ground lifts off black, the foreground stops
+     short of white, the lapis gains lightness and sheds chroma, and
+     elevation is carried by lighter surfaces rather than shadow. */
+  --background: oklch(0.178 0.026 268);
+  --foreground: oklch(0.948 0.008 265);
 
-  --card: oklch(0.215 0.012 205);
-  --card-foreground: oklch(0.945 0.006 195);
-  --popover: oklch(0.235 0.013 205);
-  --popover-foreground: oklch(0.945 0.006 195);
+  --card: oklch(0.218 0.028 268);
+  --card-foreground: oklch(0.948 0.008 265);
+  --popover: oklch(0.238 0.029 268);
+  --popover-foreground: oklch(0.948 0.008 265);
 
-  --muted: oklch(0.245 0.012 205);
-  --muted-foreground: oklch(0.685 0.012 195);
+  --muted: oklch(0.245 0.027 268);
+  --muted-foreground: oklch(0.722 0.020 265);
 
-  --border: oklch(0.295 0.013 205);
-  --input: oklch(0.315 0.014 205);
+  --border: oklch(0.302 0.028 268);
+  --input: oklch(0.322 0.029 268);
 
-  --primary: oklch(0.715 0.072 195);
-  --primary-foreground: oklch(0.185 0.022 205);
-  --ring: oklch(0.715 0.072 195);
+  --rail: oklch(0.318 0.030 268);
+  --rail-strong: oklch(0.520 0.050 265);
 
-  --ink: oklch(0.215 0.012 205);
-  --ink-foreground: oklch(0.945 0.006 195);
-  --ink-muted: oklch(0.685 0.012 195);
-  --ink-border: oklch(0.315 0.014 205);
+  --primary: oklch(0.712 0.128 265);
+  --primary-foreground: oklch(0.178 0.040 268);
+  --ring: oklch(0.712 0.128 265);
 
-  --secondary: oklch(0.245 0.012 205);
-  --secondary-foreground: oklch(0.945 0.006 195);
-  --accent: oklch(0.275 0.020 205);
-  --accent-foreground: oklch(0.925 0.020 195);
+  --ink: oklch(0.218 0.028 268);
+  --ink-foreground: oklch(0.948 0.008 265);
+  --ink-muted: oklch(0.722 0.020 265);
+  --ink-border: oklch(0.322 0.029 268);
+  --ink-rail: oklch(0.340 0.030 268);
 
-  --destructive: oklch(0.635 0.165 27);
-  --destructive-foreground: oklch(0.975 0.008 27);
-  --success: oklch(0.665 0.082 155);
+  --secondary: oklch(0.245 0.027 268);
+  --secondary-foreground: oklch(0.948 0.008 265);
+  --accent: oklch(0.272 0.040 268);
+  --accent-foreground: oklch(0.912 0.040 265);
 
-  --shadow-raise: 0 1px 2px oklch(0 0 0 / 0.30);
-  --shadow-float: 0 12px 36px -8px oklch(0 0 0 / 0.45);
+  --destructive: oklch(0.638 0.165 27);
+  --destructive-foreground: oklch(0.978 0.008 27);
+  --success: oklch(0.678 0.088 158);
 
-  --sidebar: oklch(0.215 0.012 205);
-  --sidebar-foreground: oklch(0.945 0.006 195);
-  --sidebar-primary: oklch(0.715 0.072 195);
-  --sidebar-primary-foreground: oklch(0.185 0.022 205);
-  --sidebar-accent: oklch(0.275 0.020 205);
-  --sidebar-accent-foreground: oklch(0.925 0.020 195);
-  --sidebar-border: oklch(0.295 0.013 205);
-  --sidebar-ring: oklch(0.715 0.072 195);
+  --shadow-raise: 0 1px 2px oklch(0 0 0 / 0.32);
+  --shadow-float: 0 14px 40px -12px oklch(0 0 0 / 0.48);
+
+  --sidebar: oklch(0.218 0.028 268);
+  --sidebar-foreground: oklch(0.948 0.008 265);
+  --sidebar-primary: oklch(0.712 0.128 265);
+  --sidebar-primary-foreground: oklch(0.178 0.040 268);
+  --sidebar-accent: oklch(0.272 0.040 268);
+  --sidebar-accent-foreground: oklch(0.912 0.040 265);
+  --sidebar-border: oklch(0.302 0.028 268);
+  --sidebar-ring: oklch(0.712 0.128 265);
 }
 
 @layer base {
@@ -183,16 +208,23 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Negative tracking on display sizes — non-negotiable above 32px */
-  h1 { letter-spacing: -0.032em; line-height: 1.06; }
-  h2 { letter-spacing: -0.024em; line-height: 1.14; }
-  h3 { letter-spacing: -0.016em; line-height: 1.25; }
+  /* Display sizes are set in Archivo at an expanded width — map-plate
+     lettering. Width is doing the work that weight usually does, so the
+     weight stays moderate and the tracking goes negative. */
+  h1, h2 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-stretch: 118%;
+    font-weight: 600;
+  }
+  h1 { letter-spacing: -0.030em; line-height: 1.02; }
+  h2 { letter-spacing: -0.024em; line-height: 1.08; }
+  h3 { letter-spacing: -0.012em; line-height: 1.3; }
 
   /* Numbers that sit in columns or get compared must align */
   table, [data-numeric] { font-variant-numeric: tabular-nums; }
 
   ::selection {
-    background: oklch(0.475 0.083 195 / 0.18);
+    background: oklch(0.438 0.168 265 / 0.16);
   }
 }
 
@@ -204,15 +236,85 @@
   .shadow-raise { box-shadow: var(--shadow-raise); }
   .shadow-float { box-shadow: var(--shadow-float); }
 
-  /* Small uppercase labels need positive tracking or they clot */
+  /* The display face is set by width, not weight. Anything reaching for
+     `font-display` wants the full treatment, so it travels with the family. */
+  .font-display {
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+  }
+
+  /* Coordinates, degrees, phone numbers, field labels. Small mono at
+     positive tracking — the chart-margin voice. */
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    @apply text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground;
+  }
+  .mono-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    @apply text-[11px] tracking-[0.08em] tabular-nums;
+  }
+
+  /* ---- The graticule ----------------------------------------------
+     .rail-track holds a section's vertical padding so consecutive
+     rails meet edge to edge and read as one continuous line down the
+     page. .rail-tick marks where a section begins. Below lg the
+     gutter would eat the measure, so the whole apparatus collapses. */
+  .rail-track {
+    @apply relative lg:pl-14;
+  }
+  .rail-line {
+    @apply pointer-events-none absolute inset-y-0 left-0 hidden w-px lg:block;
+    background: var(--rail);
+  }
+  .rail-tick {
+    @apply pointer-events-none absolute -left-14 top-[0.55rem] hidden h-px w-8 lg:block;
+    background: var(--rail-strong);
+  }
+  .on-ink .rail-line { background: var(--ink-rail); }
+  .on-ink .rail-tick { background: var(--ink-muted); }
+}
+
+/* ---- Page-load sequence -------------------------------------------------
+   One orchestrated entrance, not scattered effects: the hero states itself
+   top to bottom, and the meridian draws west to east last. Every animation
+   ends on the resting state, so `prefers-reduced-motion` collapsing the
+   duration to nothing leaves the page correct rather than blank. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes meridian-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes meridian-mark {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@layer utilities {
+  .rise {
+    opacity: 0;
+    animation: rise-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+  .meridian-draw {
+    transform-origin: left center;
+    animation: meridian-draw 1.05s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+  .meridian-mark {
+    opacity: 0;
+    animation: meridian-mark 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    animation-delay: var(--rise-delay, 0ms);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

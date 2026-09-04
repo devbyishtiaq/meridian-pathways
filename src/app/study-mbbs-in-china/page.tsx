@@ -48,7 +48,7 @@ export default function StudyMbbsInChinaPage() {
       >
         <Button render={<Link href="/free-assessment" />} variant="cta" size="cta">
             Free MBBS Assessment
-            <ArrowRight aria-hidden />
+            <ArrowRight data-arrow="right" aria-hidden />
           </Button>
       </PageHero>
 
@@ -148,7 +148,7 @@ export default function StudyMbbsInChinaPage() {
               </p>
               <Button render={<Link href="/scholarships" />} variant="link" className="mt-3 px-0">
             How scholarship consideration works
-                  <ArrowRight aria-hidden />
+                  <ArrowRight data-arrow="right" aria-hidden />
           </Button>
             </div>
 
@@ -159,7 +159,7 @@ export default function StudyMbbsInChinaPage() {
               </p>
               <Button render={<Link href="/admission-process" />} variant="link" className="mt-3 px-0">
             See the six-stage process
-                  <ArrowRight aria-hidden />
+                  <ArrowRight data-arrow="right" aria-hidden />
           </Button>
             </div>
           </div>
@@ -223,7 +223,7 @@ export default function StudyMbbsInChinaPage() {
         <p className="mt-8 text-center">
           <Button render={<Link href="/faqs" />} variant="link">
             See all FAQs
-              <ArrowRight aria-hidden />
+              <ArrowRight data-arrow="right" aria-hidden />
           </Button>
         </p>
       </Section>

@@ -80,7 +80,7 @@ export default function ScholarshipsPage() {
               <div className="rounded-lg border border-border bg-background p-6">
                 <div className="flex items-baseline gap-3">
                   <span
-                    className="font-display text-[1.375rem] leading-none text-primary"
+                    className="font-mono text-[1.125rem] leading-none text-primary"
                     data-numeric
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -114,7 +114,7 @@ export default function ScholarshipsPage() {
           <div className="pt-2">
             <Button render={<Link href="/free-assessment" />} variant="cta" size="xl">
             Free Assessment
-                <ArrowRight aria-hidden />
+                <ArrowRight data-arrow="right" aria-hidden />
           </Button>
           </div>
         </div>

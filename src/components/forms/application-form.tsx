@@ -239,7 +239,7 @@ export function ApplicationForm() {
           ) : (
             <>
               Submit application
-              <ArrowRight aria-hidden />
+              <ArrowRight data-arrow="right" aria-hidden />
             </>
           )}
         </Button>

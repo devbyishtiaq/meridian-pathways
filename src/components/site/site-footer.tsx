@@ -72,7 +72,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="inline-flex items-center gap-2 break-all text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-flex max-w-full items-start gap-2 break-words text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Mail className="size-4 shrink-0" aria-hidden />
                   {site.contact.email}

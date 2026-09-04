@@ -27,12 +27,12 @@ export default function AdmissionProcessPage() {
             >
               <div className="flex items-start gap-4 sm:w-44 sm:flex-col sm:gap-2">
                 <span
-                  className="font-display text-[2.75rem] leading-none text-primary/85 sm:text-[3.25rem]"
+                  className="font-mono text-[2.5rem] leading-none tracking-[-0.02em] text-primary sm:text-[3rem]"
                   data-numeric
                 >
                   {step.number}
                 </span>
-                <span className="mt-2 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground sm:mt-0">
+                <span className="mono-label mt-2 uppercase text-muted-foreground sm:mt-0">
                   {step.summary}
                 </span>
               </div>

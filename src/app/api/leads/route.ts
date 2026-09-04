@@ -29,7 +29,7 @@ const LEADS_FILE = path.join(LEADS_DIR, "leads.jsonl");
 
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
-  let files: { field: string; name: string; size: number }[] = [];
+  const files: { field: string; name: string; size: number }[] = [];
 
   try {
     const contentType = request.headers.get("content-type") ?? "";

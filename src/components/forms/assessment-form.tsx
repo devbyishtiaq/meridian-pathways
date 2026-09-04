@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/site/brand-icons";
@@ -35,7 +35,7 @@ export function AssessmentForm() {
     register,
     handleSubmit,
     setValue,
-    watch,
+    control,
     formState: { errors },
   } = useForm<AssessmentValues>({
     resolver: zodResolver(assessmentSchema),
@@ -43,6 +43,13 @@ export function AssessmentForm() {
     mode: "onBlur",
     reValidateMode: "onBlur",
   });
+
+  // `useWatch` rather than `watch()`: the latter hands back a fresh function on
+  // every render, which makes React Compiler bail out of memoising this whole
+  // component. These two feed controlled radio groups, so they need to be
+  // subscriptions, not one-off reads.
+  const hasPassport = useWatch({ control, name: "hasPassport" });
+  const previousApplication = useWatch({ control, name: "previousApplication" });
 
   const onSubmit = async (values: AssessmentValues) => {
     setStatus("submitting");
@@ -245,7 +252,7 @@ export function AssessmentForm() {
               name="hasPassport"
               labelledBy="hasPassport-label"
               describedBy={errors.hasPassport ? "hasPassport-error" : undefined}
-              value={watch("hasPassport")}
+              value={hasPassport}
               onChange={(value) =>
                 setValue("hasPassport", value as "yes" | "no", {
                   shouldValidate: true,
@@ -268,7 +275,7 @@ export function AssessmentForm() {
               describedBy={
                 errors.previousApplication ? "previousApplication-error" : undefined
               }
-              value={watch("previousApplication")}
+              value={previousApplication}
               onChange={(value) =>
                 setValue("previousApplication", value as "yes" | "no", {
                   shouldValidate: true,
@@ -405,7 +412,7 @@ export function AssessmentForm() {
             ) : (
               <>
                 Submit my free assessment
-                <ArrowRight aria-hidden />
+                <ArrowRight data-arrow="right" aria-hidden />
               </>
             )}
           </Button>

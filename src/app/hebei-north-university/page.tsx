@@ -25,11 +25,11 @@ export default function HbnuPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button render={<Link href="/free-assessment" />} variant="cta" size="cta">
             Check my eligibility
-              <ArrowRight aria-hidden />
+              <ArrowRight data-arrow="right" aria-hidden />
           </Button>
           <Button render={<a href={site.university.officialUrl} target="_blank" rel="noopener noreferrer" />} variant="outline" size="cta">
             Official university site
-              <ExternalLink aria-hidden />
+              <ExternalLink data-arrow="up-right" aria-hidden />
           </Button>
         </div>
       </PageHero>
@@ -126,7 +126,7 @@ export default function HbnuPage() {
               </p>
               <Button render={<Link href="/scholarships" />} variant="link" className="mt-3 px-0">
             How it works
-                  <ArrowRight aria-hidden />
+                  <ArrowRight data-arrow="right" aria-hidden />
           </Button>
             </div>
           </div>
@@ -139,20 +139,25 @@ export default function HbnuPage() {
           title="From enquiry to campus"
           lead="Six stages. Timelines depend on the intake cycle and how quickly documents come together — we give you dates for your specific cycle during counselling."
         />
-        <ol className="mt-11 space-y-0 border-l border-border pl-0">
+        {/* Hairline-ruled stages rather than a second vertical line — the page
+            already has one running down the left margin, and two competing
+            rails read as noise. The six stages use the same treatment
+            everywhere they appear on the site. */}
+        <ol className="mt-11">
           {admissionSteps.map((step) => (
-            <li key={step.number} className="relative pb-8 pl-8 last:pb-0">
-              <span
-                className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border-2 border-background bg-primary"
-                aria-hidden
-              />
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="eyebrow" data-numeric>
+            <li
+              key={step.number}
+              className="grid gap-x-8 gap-y-2 border-t border-border py-6 sm:grid-cols-[7rem_1fr]"
+            >
+              <div className="flex items-baseline gap-3 sm:flex-col sm:gap-1.5">
+                <span className="mono-label text-primary" data-numeric>
                   {step.number}
                 </span>
-                <h3 className="font-semibold tracking-tight">{step.title}</h3>
+                <h3 className="font-semibold tracking-tight sm:text-[15px]">
+                  {step.title}
+                </h3>
               </div>
-              <p className="mt-2 max-w-[64ch] text-[15px] leading-[1.65] text-muted-foreground">
+              <p className="max-w-[64ch] text-[15px] leading-[1.65] text-muted-foreground">
                 {step.detail}
               </p>
             </li>
@@ -202,7 +207,7 @@ export default function HbnuPage() {
             </div>
             <Button render={<a href={site.university.officialUrl} target="_blank" rel="noopener noreferrer" />} size="cta" variant="outline" className="shrink-0">
             Visit official website
-                <ExternalLink aria-hidden />
+                <ExternalLink data-arrow="up-right" aria-hidden />
           </Button>
           </div>
         </div>

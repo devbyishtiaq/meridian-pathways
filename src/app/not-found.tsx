@@ -17,7 +17,7 @@ export default function NotFound() {
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <Button render={<Link href="/free-assessment" />} variant="cta" size="cta">
             Free MBBS Assessment
-            <ArrowRight aria-hidden />
+            <ArrowRight data-arrow="right" aria-hidden />
           </Button>
           <Button render={<Link href="/" />} variant="outline" size="cta">
             Back to home
